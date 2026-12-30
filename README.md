@@ -1,73 +1,32 @@
-# Quizzer Chrome Extension
+# Quizzer
 
-A Chrome extension that generates contextual quizzes based on article content that users are reading. It leverages Anthropic's Claude 3.7 Sonnet LLM to create questions that encourage critical thinking and deeper engagement with digital content.
+A Chrome extension that makes a short quiz from the article you're reading.
 
-## Features
+<!-- SCREENSHOT: side panel showing a graded question -->
 
-- Automatically extracts content from articles and webpages
-- Generates contextually relevant quiz questions using Claude 3.7 Sonnet
-- Supports text input for answering questions
-- Provides intelligent response evaluation with feedback
-- Implements a user-friendly Chrome sidebar interface
+## What it does
 
-## Setup and Installation
+- Opens in Chrome's side panel
+- Pulls the article text out of the page
+- Generates five multiple-choice questions
+- Checks each answer as you go, then shows your score and lets you restart
 
-### Prerequisites
+## How it works
 
-- Node.js (v14.0.0 or higher)
-- Chrome Browser
-- Anthropic API Key (for Claude 3.7 Sonnet)
+- **Extension:** React, TypeScript, Vite and Tailwind (Manifest V3). A content script extracts the article with Mozilla Readability.
+- **Server:** a small Express app that sends the text to Claude and returns the quiz. It runs locally and keeps the API key out of the extension.
 
-### Environment Configuration
+## What I built
 
-1. Copy the `.env.example` file to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
+This is a solo project: the extension, the quiz interface, the server and the prompts. A quiz history screen is in progress on the `history-dashboard` branch.
 
-2. Update the `.env` file with your Anthropic API key:
-   ```
-   ANTHROPIC_API_KEY=sk-ant-api03-your-key-here
-   VITE_ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
-   ```
+## Run it
 
-3. Adjust other configuration variables as needed (model, tokens, temperature)
+1. `npm install`
+2. Create `.env` with `ANTHROPIC_API_KEY`
+3. `npm run server` (port 3000)
+4. `npm run build`
+5. In `chrome://extensions`, turn on Developer mode, choose "Load unpacked" and select `dist`
+6. Open an article, click the Quizzer icon, extract the content and generate a quiz
 
-### Development
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-3. Build the extension:
-   ```bash
-   npm run build
-   ```
-
-4. Load the extension in Chrome:
-   - Go to `chrome://extensions/`
-   - Enable "Developer mode"
-   - Click "Load unpacked"
-   - Select the `dist` directory
-
-## Project Structure
-
-- `src/`: Source code
-  - `background/`: Chrome extension background scripts
-  - `content/`: Content scripts for webpage interaction
-  - `components/`: React UI components
-  - `services/`: Service modules including Claude API integration
-  - `assets/`: Static assets
-
-## Technology Stack
-
-- React + TypeScript
-- Vite for building
-- Chrome Extension Manifest V3
-- Anthropic Claude 3.7 Sonnet API
+The server has to be running while you use the extension.
